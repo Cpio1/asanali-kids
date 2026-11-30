@@ -1,0 +1,108 @@
+"use client";
+
+import { Users } from "lucide-react";
+import { useLang } from "@/i18n";
+import { groups, kindergarten, whatsappLink } from "@/config/site";
+import { Cloud, Kid, Sparkle, Star } from "../DecorativeShapes";
+import { WhatsAppIcon } from "../ui/WhatsAppIcon";
+
+/** «Растущие» кубики 2 → 5: каждый следующий выше — ребёнок растёт. */
+const BLOCKS = [
+  { h: "h-[42%]", bg: "bg-peach", shadow: "#e8775a", shape: "rounded-[22px_22px_14px_14px]" },
+  { h: "h-[58%]", bg: "bg-sun", shadow: "#f0b52f", shape: "rounded-[28px_14px_14px_14px]" },
+  { h: "h-[74%]", bg: "bg-lavender", shadow: "#7d5fd8", shape: "rounded-[14px_30px_14px_14px]" },
+  { h: "h-[90%]", bg: "bg-lavender-soft", shadow: "#aa90ed", shape: "rounded-[30px_30px_14px_14px]" },
+];
+
+export function Groups() {
+  const { t, lang } = useLang();
+  const g = t.groups;
+  const ages = Array.from({ length: kindergarten.ageTo - kindergarten.ageFrom + 1 }, (_, i) => kindergarten.ageFrom + i);
+
+  return (
+    <section id="groups" aria-labelledby="groups-title" className="relative isolate overflow-hidden bg-mist py-14 lg:py-16">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <Cloud className="anim-drift absolute left-[3%] top-8 w-24 opacity-90" />
+        <Cloud className="anim-drift-r absolute bottom-10 right-[44%] hidden w-20 lg:block" />
+        <div className="blob-a absolute -bottom-24 -left-20 size-64 bg-lavender-soft/70" />
+      </div>
+
+      <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+        <div className="text-center lg:text-left">
+          <p className="reveal eyebrow">
+            <Users className="size-4" aria-hidden /> {g.eyebrow}
+          </p>
+          <h2 id="groups-title" className="reveal section-title mt-2" style={{ "--d": "60ms" } as React.CSSProperties}>
+            {g.title}
+          </h2>
+
+          {/* Акцент на возрасте */}
+          <div
+            className="reveal relative mx-auto mt-6 flex w-fit items-center gap-4 rounded-[40px_18px_40px_18px] bg-white py-4 pl-5 pr-6 text-left shadow-[0_18px_40px_-26px_rgb(51_34_95/0.6)] lg:mx-0"
+            style={{ "--d": "120ms" } as React.CSSProperties}
+          >
+            <span className="blob-b grid size-[74px] shrink-0 place-items-center bg-sun text-[1.65rem] font-black text-plum">
+              {kindergarten.ageFrom}–{kindergarten.ageTo}
+            </span>
+            <p className="max-w-[16rem] text-[1.08rem] font-extrabold leading-snug text-plum">{g.accept}</p>
+            <Sparkle className="absolute -right-2 -top-2 size-5" color="#FFAA91" />
+          </div>
+
+          <p className="reveal mx-auto mt-5 max-w-md leading-relaxed text-plum-soft lg:mx-0" style={{ "--d": "180ms" } as React.CSSProperties}>
+            {g.text}
+          </p>
+
+          {groups.length > 0 && (
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+              {groups.map((group, i) => (
+                <li key={i} className="reveal shape-pebble bg-white px-4 py-3 text-left">
+                  <span className="block font-extrabold text-plum">{group.name[lang]}</span>
+                  <span className="text-sm text-plum-soft">{group.age[lang]}</span>
+                  {group.note && <span className="mt-1 block text-sm text-plum-soft">{group.note[lang]}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <a
+            href={whatsappLink(lang)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="reveal btn btn-wa mt-6"
+            style={{ "--d": "220ms" } as React.CSSProperties}
+          >
+            <WhatsAppIcon />
+            {g.cta}
+          </a>
+        </div>
+
+        {/* Растущие кубики */}
+        <div className="reveal relative mx-auto w-full max-w-[460px]" style={{ "--d": "140ms" } as React.CSSProperties}>
+          <Star className="absolute left-[6%] top-[6%] size-7" />
+          <Sparkle className="absolute left-[30%] top-0 size-4" />
+          <div className="relative flex aspect-[5/4] items-end gap-2.5 border-b-[6px] border-dashed border-lavender/50 px-1 sm:gap-4">
+            {ages.map((age, i) => {
+              const b = BLOCKS[i % BLOCKS.length];
+              return (
+                <div key={age} className={`relative flex flex-1 flex-col justify-end ${b.h}`}>
+                  {i === ages.length - 1 && (
+                    <Kid className="anim-bob absolute -top-[52px] left-1/2 h-12 -translate-x-1/2 sm:-top-[64px] sm:h-[60px]" body="#FFAA91" wave />
+                  )}
+                  <div
+                    className={`group lift flex h-full flex-col items-center justify-center ${b.bg} ${b.shape}`}
+                    style={{ boxShadow: `inset 0 -8px 0 ${b.shadow}` }}
+                  >
+                    <span className="wiggle text-[clamp(2rem,1.4rem+3vw,3.4rem)] font-black leading-none text-plum">{age}</span>
+                    <span className="mt-1 px-1 text-center text-[0.78rem] font-extrabold leading-tight text-plum/80 sm:text-sm">
+                      {g.ages[i]}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
