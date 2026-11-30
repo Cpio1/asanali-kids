@@ -18,6 +18,17 @@ npm run build    # статическая сборка → папка out/
 - `SITE_URL` — адрес сайта для SEO, по умолчанию `https://asanali.edu.kz`.
 - `BASE_PATH` — подпуть, если сайт открывается не из корня домена (по умолчанию пусто).
 
+## GitHub Pages
+
+Сайт: https://cpio1.github.io/asanali-kids/
+
+При каждом push в `main` (или вручную: Actions → Deploy to GitHub Pages → Run workflow)
+`.github/workflows/deploy.yml` собирает сайт с `BASE_PATH=/asanali-kids` и публикует папку `out/`.
+Один раз включите в репозитории: **Settings → Pages → Source: GitHub Actions**.
+
+Локально собрать вариант для GitHub Pages: `npm run build:pages`.
+Для собственного домена / хостинга в Казахстане — обычный `npm run build` (без `BASE_PATH`).
+
 ## Где что менять
 
 | Что | Где |

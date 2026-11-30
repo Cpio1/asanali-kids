@@ -8,7 +8,9 @@
     "prebuild": "node scripts/media-manifest.mjs",
     "build": "next build",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:pages": "BASE_PATH=/asanali-kids SITE_URL=https://cpio1.github.io/asanali-kids/ next build",
+    "prebuild:pages": "node scripts/media-manifest.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.74.0",
@@ -25,5 +27,8 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

@@ -4,9 +4,14 @@ import type { NextConfig } from "next";
  * Статический сайт: `npm run build` создаёт папку `out/`, которую можно
  * загрузить на любой обычный хостинг (в том числе на серверы в Казахстане).
  *
- * BASE_PATH — подпуть сайта. Для собственного домена (например, asanali.edu.kz)
- *             оставьте пустым (значение по умолчанию).
- * SITE_URL  — полный адрес сайта для SEO (canonical, Open Graph, sitemap).
+ * BASE_PATH — подпуть сайта:
+ *   • GitHub Pages (https://cpio1.github.io/asanali-kids/) → "/asanali-kids"
+ *     (задаётся в .github/workflows/deploy.yml или командой `npm run build:pages`);
+ *   • собственный домен / обычный хостинг (например, asanali.edu.kz) → не задавать (по умолчанию "").
+ * SITE_URL  — полный адрес сайта для SEO (canonical, Open Graph, sitemap, robots).
+ *
+ * basePath автоматически добавляется к _next/ (CSS, JS, шрифты) и к favicon;
+ * для файлов из public/ (фото, документы) используется helper asset() из src/config/site.ts.
  */
 const normalizeBasePath = (value: string) => {
   const trimmed = value.trim().replace(/\/+$/, "");
