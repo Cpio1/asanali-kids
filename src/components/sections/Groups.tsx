@@ -3,7 +3,8 @@
 import { Users } from "lucide-react";
 import { useLang } from "@/i18n";
 import { groups, kindergarten, whatsappLink } from "@/config/site";
-import { Cloud, Kid, Sparkle, Star } from "../DecorativeShapes";
+import { Cloud, Sparkle, Star } from "../DecorativeShapes";
+import { Mascot } from "../ui/Mascot";
 import { WhatsAppIcon } from "../ui/WhatsAppIcon";
 
 /** «Растущие» кубики 2 → 5: каждый следующий выше — ребёнок растёт. */
@@ -86,7 +87,9 @@ export function Groups() {
               return (
                 <div key={age} className={`relative flex flex-1 flex-col justify-end ${b.h}`}>
                   {i === ages.length - 1 && (
-                    <Kid className="anim-bob absolute -top-[52px] left-1/2 h-12 -translate-x-1/2 sm:-top-[64px] sm:h-[60px]" body="#FFAA91" wave />
+                    <span aria-hidden className="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2">
+                      <Mascot kind="girl" className="anim-bob h-14 sm:h-[72px]" />
+                    </span>
                   )}
                   <div
                     className={`group lift flex h-full flex-col items-center justify-center ${b.bg} ${b.shape}`}

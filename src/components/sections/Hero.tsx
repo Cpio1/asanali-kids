@@ -6,7 +6,8 @@ import { useLang } from "@/i18n";
 import { asset, whatsappLink } from "@/config/site";
 import { heroPhoto } from "@/lib/media";
 import { scrollToSection } from "@/lib/scroll";
-import { Cloud, Heart, Kid, PhotoPlaceholderArt, Rainbow, Sparkle, Star, Sun, Waves } from "../DecorativeShapes";
+import { Cloud, Heart, PhotoPlaceholderArt, Rainbow, Sparkle, Star, Sun, Waves } from "../DecorativeShapes";
+import { Mascot } from "../ui/Mascot";
 import { WhatsAppIcon } from "../ui/WhatsAppIcon";
 
 const FEATURE_ICONS = [Baby, UtensilsCrossed, Palette, Bus];
@@ -45,7 +46,9 @@ function HeroPhoto({ alt, soon }: { alt: string; soon: string }) {
         )}
       </div>
       <Sun className="anim-bob absolute -right-3 -top-4 size-14 sm:-right-6 sm:size-[72px]" />
-      <Kid className="anim-bob delay-2 absolute -bottom-3 -left-2 h-14 sm:-left-6 sm:h-[72px]" body="#AA90ED" wave />
+      <span aria-hidden className="pointer-events-none absolute -bottom-3 -left-2 sm:-left-6">
+        <Mascot kind="boy" className="anim-bob delay-2 h-16 sm:h-[84px]" />
+      </span>
       <Heart className="anim-bob delay-1 absolute -bottom-2 right-[18%] size-6 sm:size-7" />
     </div>
   );

@@ -97,29 +97,6 @@ export function Waves({ className = "", flip = false, top = "#ffffff" }: { class
   );
 }
 
-/** Абстрактная детская фигурка. */
-export function Kid({ className = "", style, body = "#AA90ED", wave = false }: DecoProps & { body?: string; wave?: boolean }) {
-  return (
-    <svg {...base} viewBox="0 0 48 72" className={`pointer-events-none ${className}`} style={style}>
-      <circle cx="24" cy="14" r="11" fill="#FFE3DA" />
-      <path d="M13 12c2-8 20-9 22 0-5-3-16-3-22 0z" fill="#33225F" />
-      <circle cx="20" cy="15" r="1.4" fill="#33225F" />
-      <circle cx="28" cy="15" r="1.4" fill="#33225F" />
-      <path d="M20.5 19.5c2 1.6 5 1.6 7 0" stroke="#33225F" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      <path d="M10 56c0-18 6-28 14-28s14 10 14 28z" fill={body} />
-      <path
-        d={wave ? "M36 36c4-3 7-8 8-13" : "M36 38c3 4 5 8 6 12"}
-        stroke={body}
-        strokeWidth="5"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path d="M12 38c-3 4-5 8-6 12" stroke={body} strokeWidth="5" strokeLinecap="round" fill="none" />
-      <path d="M18 56v12M30 56v12" stroke="#33225F" strokeWidth="5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 /** Иллюстрация-заглушка вместо фотографии (не изображает реальное здание). */
 export function PhotoPlaceholderArt({ className = "" }: { className?: string }) {
   return (
