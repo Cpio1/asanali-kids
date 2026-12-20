@@ -2,8 +2,10 @@
 // в src/generated/media.json. Запускается автоматически перед `npm run dev` и `npm run build`.
 //
 //   public/images/hero     — фото для главного экрана (берётся первое по имени)
-//   public/images/about    — фото для раздела «О нас» (до трёх штук)
-//   public/images/gallery  — фотографии галереи (сортируются по имени: 01.jpg, 02.jpg, …)
+//   public/images/about       — фото для раздела «О нас» (до трёх штук, порядок по имени)
+//   public/images/groups      — фото групп (до четырёх штук, порядок по имени)
+//   public/images/activities  — фото кружков: dance.*, music.*, sport.* (имя = направление)
+//   public/images/gallery     — фотографии галереи (сортируются по имени: 01.jpg, 02.jpg, …)
 import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -83,12 +85,26 @@ async function list(dir) {
 
 const hero = (await list("hero"))[0] ?? null;
 const about = (await list("about")).slice(0, 3);
+const groups = (await list("groups")).slice(0, 4);
 const gallery = await list("gallery");
+
+/** Кружки: файл dance.jpg → карточка «Хореография» и т. д. */
+const ACTIVITY_KEYS = ["dance", "music", "sport"];
+const activityPhotos = await list("activities");
+const activities = Object.fromEntries(
+  ACTIVITY_KEYS.map((key) => [
+    key,
+    activityPhotos.find((p) => decodeURIComponent(p.src).split("/").pop().replace(/\.[^.]+$/, "") === key) ?? null,
+  ]),
+);
 
 await mkdir(path.join(root, "src", "generated"), { recursive: true });
 await writeFile(
   path.join(root, "src", "generated", "media.json"),
-  JSON.stringify({ hero, about, gallery }, null, 2) + "\n",
+  JSON.stringify({ hero, about, groups, activities, gallery }, null, 2) + "\n",
 );
 
-console.log(`[media] hero: ${hero ? 1 : 0}, about: ${about.length}, gallery: ${gallery.length}`);
+const activityCount = Object.values(activities).filter(Boolean).length;
+console.log(
+  `[media] hero: ${hero ? 1 : 0}, about: ${about.length}, groups: ${groups.length}, activities: ${activityCount}, gallery: ${gallery.length}`,
+);

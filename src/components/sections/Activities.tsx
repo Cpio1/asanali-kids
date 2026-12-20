@@ -1,12 +1,18 @@
 "use client";
 
+import Image from "next/image";
 import { Sparkles } from "lucide-react";
 import { useLang } from "@/i18n";
+import { asset } from "@/config/site";
+import { activityPhotos, type ActivityKey } from "@/lib/media";
 import { DanceIcon, Heart, MusicIcon, Sparkle, SportIcon, Star } from "../DecorativeShapes";
 
 /** У каждого направления — своя форма, цвет и декор. */
 const CARDS = [
   {
+    key: "dance" as ActivityKey,
+    photoShape: "rounded-[40px_14px_40px_14px]",
+    focus: "object-center",
     Icon: DanceIcon,
     shape: "rounded-[56px_18px_56px_18px]",
     bg: "bg-lavender-soft",
@@ -19,6 +25,10 @@ const CARDS = [
     ),
   },
   {
+    key: "music" as ActivityKey,
+    // Вложенная арка повторяет форму карточки
+    photoShape: "rounded-[50%_50%_20px_20px/96px_96px_20px_20px]",
+    focus: "object-[50%_48%]",
     Icon: MusicIcon,
     shape: "shape-arch",
     bg: "bg-sun-soft",
@@ -36,6 +46,9 @@ const CARDS = [
     ),
   },
   {
+    key: "sport" as ActivityKey,
+    photoShape: "rounded-[14px_40px_14px_40px]",
+    focus: "object-[50%_70%]",
     Icon: SportIcon,
     shape: "rounded-[18px_56px_18px_56px]",
     bg: "bg-peach-soft",
@@ -73,15 +86,36 @@ export function Activities() {
         <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-7">
           {a.items.map((item, i) => {
             const c = CARDS[i];
+            const photo = activityPhotos[c.key];
             return (
               <li
                 key={i}
                 className={`reveal ${c.offset} ${i === 2 ? "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-10px)] lg:col-span-1 lg:mx-0 lg:w-auto" : ""}`}
                 style={{ "--d": `${120 + i * 110}ms` } as React.CSSProperties}
               >
-                <article className={`lift relative h-full px-6 pb-7 ${i === 1 ? "pt-12" : "pt-7"} ${c.shape} ${c.bg}`}>
+                <article
+                  className={`lift relative h-full px-6 pb-7 ${photo ? "pt-6" : i === 1 ? "pt-12" : "pt-7"} ${c.shape} ${c.bg}`}
+                >
+                  {photo && (
+                    <figure
+                      className={`relative aspect-[4/3] overflow-hidden bg-white ring-4 ring-white shadow-[0_14px_28px_-20px_rgb(51_34_95/0.6)] ${c.photoShape}`}
+                    >
+                      <Image
+                        src={asset(photo.src)}
+                        alt={item.title}
+                        width={photo.width}
+                        height={photo.height}
+                        loading="lazy"
+                        sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw"
+                        className={`h-full w-full object-cover ${c.focus}`}
+                      />
+                    </figure>
+                  )}
+                  {/* Декор после фото — поверх него, как наклейки */}
                   {c.decor}
-                  <div className={`wiggle grid size-[76px] place-items-center shadow-[0_12px_24px_-14px_rgb(51_34_95/0.6)] ${c.badge} ${i === 1 ? "mx-auto" : ""}`}>
+                  <div
+                    className={`wiggle relative z-10 grid size-[76px] place-items-center shadow-[0_12px_24px_-14px_rgb(51_34_95/0.6)] ${c.badge} ${i === 1 ? "mx-auto" : ""} ${photo ? (i === 1 ? "-mt-10" : "-mt-10 ml-3") : ""}`}
+                  >
                     <c.Icon className="size-12" />
                   </div>
                   <h3 className={`mt-4 text-[1.25rem] font-black leading-tight text-plum ${i === 1 ? "text-center" : ""}`}>{item.title}</h3>

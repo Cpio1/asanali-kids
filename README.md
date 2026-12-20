@@ -29,6 +29,10 @@ npm run build    # статическая сборка → папка out/
 Локально собрать вариант для GitHub Pages: `npm run build:pages`.
 Для собственного домена / хостинга в Казахстане — обычный `npm run build` (без `BASE_PATH`).
 
+Собственный домен на GitHub Pages: укажите домен в **Settings → Pages → Custom domain** и создайте
+переменную репозитория `CUSTOM_DOMAIN` (**Settings → Secrets and variables → Actions → Variables**),
+например `asanali.edu.kz`. Workflow тогда соберёт сайт без подпути `/asanali-kids`.
+
 ## Где что менять
 
 | Что | Где |
@@ -36,7 +40,9 @@ npm run build    # статическая сборка → папка out/
 | Название, адрес, телефоны, WhatsApp, 2GIS, карта, соцсети, группы, документы | `src/config/site.ts` |
 | Все тексты на казахском / русском | `src/i18n/kk.ts`, `src/i18n/ru.ts` |
 | Фото главного экрана | `public/images/hero/` (берётся первое по имени) |
-| Фото раздела «О нас» (до 3 шт.) | `public/images/about/` |
+| Фото раздела «О нас» (до 3 шт.: большая капля, арка, круг) | `public/images/about/` (порядок по имени) |
+| Фото раздела «Группы» (до 4 шт., лучше 4:3) | `public/images/groups/` |
+| Фото кружков | `public/images/activities/` — `dance.jpg`, `music.jpg`, `sport.jpg` |
 | Фото галереи | `public/images/gallery/` (порядок по имени: `01.jpg`, `02.jpg`, …) |
 | PDF-документы | `public/documents/`, затем ссылка в `documents.items` в `src/config/site.ts` |
 | Картинка для соцсетей | `public/og-image.png` (1200×630) |

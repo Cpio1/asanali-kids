@@ -24,6 +24,8 @@ const FRAMES = [
   "rounded-full bottom-0 right-[5%] h-[41%] w-[34%]",
 ];
 const FRAME_BG = ["bg-lavender-soft", "bg-peach-soft", "bg-sun-soft"];
+/** Точка фокуса кадра: дети на групповых фото обычно в нижней части снимка. */
+const FRAME_FOCUS = ["object-[50%_70%]", "object-[50%_60%]", "object-[50%_62%]"];
 
 function Frame({ photo, index, alt, soon }: { photo?: Photo; index: number; alt: string; soon: string }) {
   return (
@@ -39,7 +41,7 @@ function Frame({ photo, index, alt, soon }: { photo?: Photo; index: number; alt:
           height={photo.height}
           loading="lazy"
           sizes="(min-width: 1024px) 320px, 50vw"
-          className="h-full w-full object-cover"
+          className={`h-full w-full object-cover ${FRAME_FOCUS[index]}`}
         />
       ) : (
         <div className="tile-pattern grid h-full w-full place-items-center">

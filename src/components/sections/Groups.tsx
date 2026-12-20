@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { Users } from "lucide-react";
 import { useLang } from "@/i18n";
-import { groups, kindergarten, whatsappLink } from "@/config/site";
+import { asset, groups, kindergarten, whatsappLink } from "@/config/site";
+import { groupPhotos } from "@/lib/media";
 import { Cloud, Sparkle, Star } from "../DecorativeShapes";
 import { Mascot } from "../ui/Mascot";
 import { WhatsAppIcon } from "../ui/WhatsAppIcon";
@@ -14,6 +16,15 @@ const BLOCKS = [
   { h: "h-[74%]", bg: "bg-lavender", shadow: "#7d5fd8", shape: "rounded-[14px_30px_14px_14px]" },
   { h: "h-[90%]", bg: "bg-lavender-soft", shadow: "#aa90ed", shape: "rounded-[30px_30px_14px_14px]" },
 ];
+
+/** Мягкие формы и наклоны фото групп — в стиле «кубиков» выше. */
+const PHOTO_FRAMES = [
+  "rounded-[32px_14px_32px_14px] lg:-rotate-[1.5deg]",
+  "rounded-[14px_32px_14px_32px] lg:rotate-[1deg] lg:translate-y-3",
+  "rounded-[28px] lg:-rotate-[0.8deg]",
+  "rounded-[32px_32px_14px_14px] lg:rotate-[1.4deg] lg:translate-y-3",
+];
+const PHOTO_BG = ["bg-peach-soft", "bg-sun-soft", "bg-lavender-soft", "bg-white"];
 
 export function Groups() {
   const { t, lang } = useLang();
@@ -106,6 +117,31 @@ export function Groups() {
           </div>
         </div>
       </div>
+
+      {/* Фотографии групп: рамка 4:3 совпадает с пропорциями снимков — ничего не обрезается */}
+      {groupPhotos.length > 0 && (
+        <div className="container-x mt-12 lg:mt-14">
+          <ul aria-label={g.photosLabel} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+            {groupPhotos.map((photo, i) => (
+              <li key={photo.src} className="reveal" style={{ "--d": `${i * 80}ms` } as React.CSSProperties}>
+                <figure
+                  className={`lift relative aspect-[4/3] overflow-hidden ring-4 ring-white shadow-[0_18px_36px_-24px_rgb(51_34_95/0.6)] sm:ring-[5px] ${PHOTO_FRAMES[i % PHOTO_FRAMES.length]} ${PHOTO_BG[i % PHOTO_BG.length]}`}
+                >
+                  <Image
+                    src={asset(photo.src)}
+                    alt={`${g.photoAlt} — ${i + 1}`}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 280px, 50vw"
+                    className="h-full w-full object-cover"
+                  />
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

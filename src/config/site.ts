@@ -7,8 +7,10 @@
  *
  * Фотографии добавляются простым копированием файлов в папки:
  *   public/images/hero     — фото главного экрана
- *   public/images/about    — фото раздела «О нас» (до 3 шт.)
- *   public/images/gallery  — фото галереи
+ *   public/images/about       — фото раздела «О нас» (до 3 шт., порядок по имени)
+ *   public/images/groups      — фото раздела «Группы» (до 4 шт.)
+ *   public/images/activities  — фото кружков: dance.jpg, music.jpg, sport.jpg
+ *   public/images/gallery     — фото галереи
  */
 
 import type { Lang } from "@/i18n/types";

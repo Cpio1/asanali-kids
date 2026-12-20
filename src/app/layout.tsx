@@ -40,7 +40,9 @@ export const metadata: Metadata = {
     "детский сад Енбекшиказахский район",
   ],
   formatDetection: { telephone: false, address: false, email: false },
-  alternates: { canonical: "/" },
+  // Абсолютные адреса: SITE_URL уже содержит подпуть (например, /asanali-kids на GitHub Pages),
+  // а относительный "/..." от metadataBase отбросил бы его.
+  alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
     title: kk.meta.title,
     description: kk.meta.description,
@@ -48,10 +50,10 @@ export const metadata: Metadata = {
     locale: "kk_KZ",
     alternateLocale: ["ru_RU"],
     type: "website",
-    url: "/",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: kk.meta.title, type: "image/png" }],
+    url: `${SITE_URL}/`,
+    images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: kk.meta.title, type: "image/png" }],
   },
-  twitter: { card: "summary_large_image", title: kk.meta.title, description: kk.meta.description, images: ["/og-image.png"] },
+  twitter: { card: "summary_large_image", title: kk.meta.title, description: kk.meta.description, images: [`${SITE_URL}/og-image.png`] },
   robots: { index: true, follow: true },
   // Сайт сам переведён на два языка — отключаем автоматический перевод браузера
   other: { google: "notranslate" },

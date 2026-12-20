@@ -66,6 +66,8 @@ export const ru: Dictionary = {
     ages: ["2 года", "3 года", "4 года", "5 лет"],
     ageRange: "лет",
     cta: "Узнать о местах",
+    photosLabel: "Наши группы",
+    photoAlt: "Группа детского сада «Асанали»",
   },
   nutrition: {
     eyebrow: "Питание",

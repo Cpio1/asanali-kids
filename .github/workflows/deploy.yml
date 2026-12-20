@@ -2,6 +2,11 @@
 # https://cpio1.github.io/asanali-kids/
 #
 # В настройках репозитория: Settings → Pages → Build and deployment → Source: «GitHub Actions».
+#
+# Собственный домен: укажите его в Settings → Pages → Custom domain и создайте переменную
+# репозитория CUSTOM_DOMAIN (Settings → Secrets and variables → Actions → Variables), например
+# asanali.edu.kz. Тогда сайт собирается из корня домена (без /asanali-kids), а SEO-ссылки
+# ведут на https://<домен>/.
 name: Deploy to GitHub Pages
 
 on:
@@ -23,9 +28,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      BASE_PATH: /asanali-kids
-      SITE_URL: https://cpio1.github.io/asanali-kids/
       NEXT_TELEMETRY_DISABLED: 1
+      CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,11 +43,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Configure site paths
+        run: |
+          if [ -n "$CUSTOM_DOMAIN" ]; then
+            echo "BASE_PATH=" >> "$GITHUB_ENV"
+            echo "SITE_URL=https://$CUSTOM_DOMAIN/" >> "$GITHUB_ENV"
+          else
+            echo "BASE_PATH=/asanali-kids" >> "$GITHUB_ENV"
+            echo "SITE_URL=https://cpio1.github.io/asanali-kids/" >> "$GITHUB_ENV"
+          fi
+
       - name: Build
         run: npm run build
 
       - name: Disable Jekyll
-        run: touch out/.nojekyll
+        run: |
+          touch out/.nojekyll
+          if [ -n "$CUSTOM_DOMAIN" ]; then echo "$CUSTOM_DOMAIN" > out/CNAME; fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

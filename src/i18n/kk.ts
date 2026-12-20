@@ -64,6 +64,8 @@ export const kk = {
     ages: ["2 жас", "3 жас", "4 жас", "5 жас"],
     ageRange: "жас",
     cta: "Орынды нақтылау",
+    photosLabel: "Біздің топтар",
+    photoAlt: "«Асанали» балабақшасының тобы",
   },
   nutrition: {
     eyebrow: "Тамақтану",
