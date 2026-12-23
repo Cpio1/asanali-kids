@@ -93,27 +93,8 @@ export const social: { instagram: string | null } = {
 export type Group = { name: Localized; age: Localized; note?: Localized };
 export const groups: Group[] = [];
 
-/**
- * ДОКУМЕНТЫ. Ссылки на Google Drive, Cloud Mail.ru, PDF и другие файлы.
- *
- * folderUrl — общая папка со всеми документами (кнопка «Посмотреть документы»).
- * items     — отдельные документы. PDF можно положить в public/documents и
- *             указать url: "/documents/имя-файла.pdf".
- * Пока ссылки не предоставлены — кнопки не показываются.
- *
- * Пример:
- *   folderUrl: "https://drive.google.com/drive/folders/...",
- *   items: [
- *     { title: { kk: "Жарғы", ru: "Устав" }, url: "https://cloud.mail.ru/public/...", type: "cloud" },
- *     { title: { kk: "Лицензия", ru: "Лицензия" }, url: "/documents/license.pdf", type: "pdf" },
- *   ],
- */
-export type DocumentType = "pdf" | "drive" | "cloud" | "link";
-export type DocumentItem = { title: Localized; url: string; type: DocumentType };
-export const documents: { folderUrl: string | null; items: DocumentItem[] } = {
-  folderUrl: null,
-  items: [],
-};
+/** ДОКУМЕНТЫ. Общая папка, которую открывает кнопка «Посмотреть документы». */
+export const documentsUrl = "https://cloud.mail.ru/public/bXqe/ER1g12oN9";
 
 /** Сколько фото галереи показывать до нажатия «Смотреть все». */
 export const GALLERY_PREVIEW_COUNT = 8;

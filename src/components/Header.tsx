@@ -93,7 +93,7 @@ export function Header() {
                   <a
                     href={`#${id}`}
                     aria-current={isActive ? "true" : undefined}
-                    className={`relative flex min-h-11 items-center rounded-full px-3 text-[0.94rem] font-bold transition-colors duration-300 ${
+                    className={`relative flex min-h-11 items-center whitespace-nowrap rounded-full px-2 text-[0.9rem] font-bold transition-colors duration-300 ${
                       isActive ? "bg-mist text-lavender-deep" : "text-plum-soft hover:bg-mist/70 hover:text-plum"
                     }`}
                   >

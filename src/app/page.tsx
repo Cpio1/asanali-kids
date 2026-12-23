@@ -10,6 +10,7 @@ import { Nutrition } from "@/components/sections/Nutrition";
 import { Activities } from "@/components/sections/Activities";
 import { Transportation } from "@/components/sections/Transportation";
 import { Gallery } from "@/components/sections/Gallery";
+import { Parents } from "@/components/sections/Parents";
 import { Documents } from "@/components/sections/Documents";
 import { Contacts } from "@/components/sections/Contacts";
 
@@ -28,6 +29,7 @@ export default function Home() {
         <Activities />
         <Transportation />
         <Gallery />
+        <Parents />
         <Documents />
         <Contacts />
       </main>

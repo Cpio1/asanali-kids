@@ -9,7 +9,7 @@ import { scrollToSection } from "@/lib/scroll";
 import { Star } from "./DecorativeShapes";
 import { WhatsAppIcon } from "./ui/WhatsAppIcon";
 
-const DOTS = ["#AA90ED", "#FFCE55", "#FFAA91", "#AA90ED", "#FFCE55", "#FFAA91", "#AA90ED"];
+const DOTS = ["#AA90ED", "#FFCE55", "#FFAA91", "#AA90ED", "#FFCE55", "#FFAA91", "#AA90ED", "#FFCE55"];
 
 type Props = { open: boolean; onClose: () => void; active: SectionId | null };
 

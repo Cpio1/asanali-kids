@@ -246,3 +246,59 @@ export function BusArt({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+/* ── Раздел «Родителям» ─────────────────────────────────────────────── */
+/** Цветок в трёх стадиях: раскрылся, бутон, росток. */
+export function FlowerArt({ stage, className = "" }: { stage: "bloom" | "bud" | "sprout"; className?: string }) {
+  return (
+    <svg {...base} viewBox="0 0 64 80" className={`pointer-events-none ${className}`}>
+      <path d={stage === "sprout" ? "M32 70V46" : "M32 70c-2-12 2-20 0-36"} stroke="#5fb874" strokeWidth="4" strokeLinecap="round" fill="none" />
+      {stage === "sprout" ? (
+        <>
+          <path d="M32 50c-2-11-11-14-19-12 1 9 9 14 19 12z" fill="#7ccf8c" />
+          <path d="M32 46c1-11 10-15 18-13 0 9-8 15-18 13z" fill="#96dba4" />
+        </>
+      ) : (
+        <path d="M32 58c2-9 10-11 16-9-1 7-8 11-16 9z" fill="#7ccf8c" />
+      )}
+      {stage === "bud" && (
+        <>
+          <path d="M32 38c-10 0-14-9-12-20 5 1 8 4 12 9 4-5 7-8 12-9 2 11-2 20-12 20z" fill="#FFAA91" />
+          <path d="M32 38c-6-4-7-16 0-26 7 10 6 22 0 26z" fill="#FFCE55" />
+        </>
+      )}
+      {stage === "bloom" && (
+        <>
+          {[0, 60, 120, 180, 240, 300].map((r) => (
+            <ellipse key={r} cx="32" cy="12" rx="8" ry="10" fill={r % 120 ? "#AA90ED" : "#c3aff4"} transform={`rotate(${r} 32 24)`} />
+          ))}
+          <circle cx="32" cy="24" r="9" fill="#FFCE55" />
+          <circle cx="29" cy="23" r="1.4" fill="#33225F" />
+          <circle cx="35" cy="23" r="1.4" fill="#33225F" />
+          <path d="M29 27c1.8 1.7 4.2 1.7 6 0" stroke="#33225F" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+        </>
+      )}
+      <path d="M10 72c6-7 13-5 22-5s16-2 22 5c1 4-4 6-22 6s-23-2-22-6z" fill="#E8B98F" />
+    </svg>
+  );
+}
+
+/** Уютный домик, где остаются вещи. */
+export function HouseArt({ className = "" }: { className?: string }) {
+  return (
+    <svg {...base} viewBox="0 0 220 210" className={`pointer-events-none ${className}`}>
+      <path d="M12 190c30-16 60-10 98-10s70-6 98 10c4 12-34 16-98 16S8 202 12 190z" fill="#E6DCFB" />
+      <path d="M150 62V34c0-5 20-5 20 0v46z" fill="#E8775A" />
+      <path d="M160 24c-7 0-8-9-1-10 1-8 14-8 15 0 8 0 8 10 1 10z" fill="#fff" stroke="#E6DCFB" strokeWidth="2" />
+      <path d="M42 98c-2 28-2 56 2 88 44 6 88 6 132 0 4-32 4-60 2-88l-68-50z" fill="#FFF1C9" />
+      <path d="M26 104C52 84 82 60 104 38c4-4 8-4 12 0 22 22 52 46 78 66" stroke="#AA90ED" strokeWidth="18" strokeLinecap="round" fill="none" />
+      <path d="M92 188v-38c0-24 36-24 36 0v38c-12 1-24 1-36 0z" fill="#FFAA91" />
+      <circle cx="119" cy="164" r="3" fill="#33225F" />
+      <rect x="55" y="118" width="27" height="29" rx="11" fill="#fff" />
+      <rect x="138" y="118" width="27" height="29" rx="11" fill="#fff" />
+      <circle cx="69" cy="133" r="4" fill="#33225F" />
+      <circle cx="151" cy="133" r="4" fill="#33225F" />
+      <path d="M110 108c-14-8-14-22-5-22 3 0 5 3 5 5 0-2 2-5 5-5 9 0 9 14-5 22z" fill="#E8775A" />
+    </svg>
+  );
+}

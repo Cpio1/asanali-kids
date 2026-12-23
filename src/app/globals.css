@@ -368,6 +368,20 @@ html.js .reveal.is-in {
   animation: twinkle 0.9s var(--ease-soft);
 }
 
+/* Смена вкладок в разделе «Родителям»: анимация запускается, когда панель перестаёт быть hidden */
+@media (prefers-reduced-motion: no-preference) {
+  .panel-in {
+    animation: panel-in 0.26s var(--ease-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
