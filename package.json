@@ -8,9 +8,7 @@
     "prebuild": "node scripts/media-manifest.mjs",
     "build": "next build",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "build:pages": "BASE_PATH=/asanali-kids SITE_URL=https://cpio1.github.io/asanali-kids/ next build",
-    "prebuild:pages": "node scripts/media-manifest.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "lucide-react": "^1.74.0",

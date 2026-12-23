@@ -5,9 +5,8 @@ import type { NextConfig } from "next";
  * загрузить на любой обычный хостинг (в том числе на серверы в Казахстане).
  *
  * BASE_PATH — подпуть сайта:
- *   • GitHub Pages (https://cpio1.github.io/asanali-kids/) → "/asanali-kids"
- *     (задаётся в .github/workflows/deploy.yml или командой `npm run build:pages`);
- *   • собственный домен / обычный хостинг (например, asanali.edu.kz) → не задавать (по умолчанию "").
+ *   • собственный домен (https://asanali-kids.edu.kz) → не задавать (по умолчанию "");
+ *   • задавайте, только если сайт открывается из подпапки (например, "/subfolder").
  * SITE_URL  — полный адрес сайта для SEO (canonical, Open Graph, sitemap, robots).
  *
  * basePath автоматически добавляется к _next/ (CSS, JS, шрифты) и к favicon;
@@ -19,7 +18,7 @@ const normalizeBasePath = (value: string) => {
 };
 
 const basePath = normalizeBasePath(process.env.BASE_PATH ?? "");
-const siteUrl = (process.env.SITE_URL ?? "https://asanali.edu.kz").replace(/\/+$/, "");
+const siteUrl = (process.env.SITE_URL ?? "https://asanali-kids.edu.kz").replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   output: "export",

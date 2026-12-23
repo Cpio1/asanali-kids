@@ -17,7 +17,7 @@ import type { Lang } from "@/i18n/types";
 
 type Localized = Record<Lang, string>;
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://asanali.edu.kz";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://asanali-kids.edu.kz";
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /** Добавляет basePath к локальным путям из public/. */

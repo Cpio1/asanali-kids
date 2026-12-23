@@ -1,12 +1,9 @@
-# Сборка статического сайта и публикация на GitHub Pages:
-# https://cpio1.github.io/asanali-kids/
+# Сборка статического сайта и публикация на GitHub Pages с собственным доменом:
+# https://asanali-kids.edu.kz/
 #
-# В настройках репозитория: Settings → Pages → Build and deployment → Source: «GitHub Actions».
-#
-# Собственный домен: укажите его в Settings → Pages → Custom domain и создайте переменную
-# репозитория CUSTOM_DOMAIN (Settings → Secrets and variables → Actions → Variables), например
-# asanali.edu.kz. Тогда сайт собирается из корня домена (без /asanali-kids), а SEO-ссылки
-# ведут на https://<домен>/.
+# Settings → Pages: Source — «GitHub Actions», Custom domain — asanali-kids.edu.kz.
+# Сайт открывается из корня домена, поэтому BASE_PATH пустой. При смене домена измените
+# CUSTOM_DOMAIN и SITE_URL ниже, а также Custom domain в настройках Pages.
 name: Deploy to GitHub Pages
 
 on:
@@ -29,7 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NEXT_TELEMETRY_DISABLED: 1
-      CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+      CUSTOM_DOMAIN: asanali-kids.edu.kz
+      BASE_PATH: ""
+      SITE_URL: https://asanali-kids.edu.kz
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,23 +42,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Configure site paths
-        run: |
-          if [ -n "$CUSTOM_DOMAIN" ]; then
-            echo "BASE_PATH=" >> "$GITHUB_ENV"
-            echo "SITE_URL=https://$CUSTOM_DOMAIN/" >> "$GITHUB_ENV"
-          else
-            echo "BASE_PATH=/asanali-kids" >> "$GITHUB_ENV"
-            echo "SITE_URL=https://cpio1.github.io/asanali-kids/" >> "$GITHUB_ENV"
-          fi
-
       - name: Build
         run: npm run build
 
-      - name: Disable Jekyll
+      - name: Add CNAME and disable Jekyll
         run: |
           touch out/.nojekyll
-          if [ -n "$CUSTOM_DOMAIN" ]; then echo "$CUSTOM_DOMAIN" > out/CNAME; fi
+          echo "$CUSTOM_DOMAIN" > out/CNAME
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

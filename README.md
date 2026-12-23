@@ -15,23 +15,19 @@ npm run build    # статическая сборка → папка out/
 
 Переменные окружения при сборке (необязательно):
 
-- `SITE_URL` — адрес сайта для SEO, по умолчанию `https://asanali.edu.kz`.
+- `SITE_URL` — адрес сайта для SEO, по умолчанию `https://asanali-kids.edu.kz`.
 - `BASE_PATH` — подпуть, если сайт открывается не из корня домена (по умолчанию пусто).
 
-## GitHub Pages
+## GitHub Pages и собственный домен
 
-Сайт: https://cpio1.github.io/asanali-kids/
+Сайт: https://asanali-kids.edu.kz/
 
 При каждом push в `main` (или вручную: Actions → Deploy to GitHub Pages → Run workflow)
-`.github/workflows/deploy.yml` собирает сайт с `BASE_PATH=/asanali-kids` и публикует папку `out/`.
-Один раз включите в репозитории: **Settings → Pages → Source: GitHub Actions**.
+`.github/workflows/deploy.yml` собирает сайт с пустым `BASE_PATH`, добавляет `CNAME` и публикует папку `out/`.
+В репозитории должно быть указано: **Settings → Pages → Source: GitHub Actions**,
+**Custom domain: asanali-kids.edu.kz**.
 
-Локально собрать вариант для GitHub Pages: `npm run build:pages`.
-Для собственного домена / хостинга в Казахстане — обычный `npm run build` (без `BASE_PATH`).
-
-Собственный домен на GitHub Pages: укажите домен в **Settings → Pages → Custom domain** и создайте
-переменную репозитория `CUSTOM_DOMAIN` (**Settings → Secrets and variables → Actions → Variables**),
-например `asanali.edu.kz`. Workflow тогда соберёт сайт без подпути `/asanali-kids`.
+При смене домена измените `CUSTOM_DOMAIN` и `SITE_URL` в `deploy.yml` и Custom domain в настройках Pages.
 
 ## Где что менять
 
